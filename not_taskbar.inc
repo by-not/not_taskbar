@@ -65,7 +65,9 @@
 	#tryinclude <textdraw-streamer>
 #endif
 
-#include <progress2>
+#if !defined _progress2_included
+	#include <progress2>
+#endif
 
 #if !defined MAX_LENGTH_MESSAGE
 	#define MAX_LENGTH_MESSAGE (512)
@@ -121,8 +123,8 @@ static g_TaskbarCount[MAX_PLAYERS];
 #define TaskTD::[%1][%2]		g_TaskbarTD[%1][%2]
 #define TaskBar::[%1][%2]		g_TaskbarBar[%1][%2]
 
-#if !defined _NOT_TD_CHAR_WIDTH_DEFINED
-#define _NOT_TD_CHAR_WIDTH_DEFINED
+#if !defined _NTB_PRIVATE_WIDTH
+#define _NTB_PRIVATE_WIDTH
 static stock const TDCharacterDefaultWidth[4] = {27, 20, 27, 20};
 static const TDCharacterWidth[4][176] = {
 	{
@@ -219,7 +221,7 @@ static const TDCharacterWidth[4][176] = {
 		19,  19,  19,  19,  19,  21,  21,  19
 	}
 };
-#endif // _NOT_TD_CHAR_WIDTH_DEFINED
+#endif // _NTB_PRIVATE_WIDTH
 
 //      _    _  ____   ____  _  __ _____
 //     | |  | |/ __ \ / __ \| |/ // ____|
@@ -245,51 +247,61 @@ static stock TextDrawFixedLatinoText(const text[])
 	{
 		switch(text[i] & 0xFF)
 		{
-			case 0xE0: string[i] = 151;
-			case 0xE1: string[i] = 152;
-			case 0xE2: string[i] = 153;
-			case 0xE4: string[i] = 154;
-			case 0xC0: string[i] = 128;
-			case 0xC1: string[i] = 129;
-			case 0xC2: string[i] = 130;
-			case 0xC4: string[i] = 131;
-			case 0xE8: string[i] = 157;
-			case 0xE9: string[i] = 158;
-			case 0xEA: string[i] = 159;
-			case 0xEB: string[i] = 160;
-			case 0xC8: string[i] = 134;
-			case 0xC9: string[i] = 135;
-			case 0xCA: string[i] = 136;
-			case 0xCB: string[i] = 137;
-			case 0xEC: string[i] = 161;
-			case 0xED: string[i] = 162;
-			case 0xEE: string[i] = 163;
-			case 0xEF: string[i] = 164;
-			case 0xCC: string[i] = 138;
-			case 0xCD: string[i] = 139;
-			case 0xCE: string[i] = 140;
-			case 0xCF: string[i] = 141;
-			case 0xF2: string[i] = 165;
-			case 0xF3: string[i] = 166;
-			case 0xF4: string[i] = 167;
-			case 0xF6: string[i] = 168;
-			case 0xD2: string[i] = 142;
-			case 0xD3: string[i] = 143;
-			case 0xD4: string[i] = 144;
-			case 0xD6: string[i] = 145;
-			case 0xF9: string[i] = 169;
-			case 0xFA: string[i] = 170;
-			case 0xFB: string[i] = 171;
-			case 0xFC: string[i] = 172;
-			case 0xD9: string[i] = 146;
-			case 0xDA: string[i] = 147;
-			case 0xDB: string[i] = 148;
-			case 0xDC: string[i] = 149;
-			case 0xF1: string[i] = 174;
-			case 0xD1: string[i] = 173;
-			case 0xBF: string[i] = 175;
-			case 0xA1: string[i] = 64;
-			default: string[i] = text[i];
+			case '%':         string[i] = 37;
+			case '&':         string[i] = 38;
+			case '\xa1':      string[i] = 64;
+			case '\xb0':      string[i] = 124;
+			case '\xc0':      string[i] = 128;
+			case '\xc1':      string[i] = 129;
+			case '\xc2':      string[i] = 130;
+			case '\xc4',
+			     '\xc3':      string[i] = 131;
+			case '\xc7':      string[i] = 133;
+			case '\xc8':      string[i] = 134;
+			case '\xc9':      string[i] = 135;
+			case '\xca':      string[i] = 136;
+			case '\xcb':      string[i] = 137;
+			case '\xcc':      string[i] = 138;
+			case '\xcd':      string[i] = 139;
+			case '\xce':      string[i] = 140;
+			case '\xcf':      string[i] = 141;
+			case '\xd2':      string[i] = 142;
+			case '\xd3':      string[i] = 143;
+			case '\xd4':      string[i] = 144;
+			case '\xd6',
+			     '\xd5':      string[i] = 145;
+			case '\xd9':      string[i] = 146;
+			case '\xda':      string[i] = 147;
+			case '\xdb':      string[i] = 148;
+			case '\xdc':      string[i] = 149;
+			case '\xe0':      string[i] = 151;
+			case '\xe1':      string[i] = 152;
+			case '\xe2':      string[i] = 153;
+			case '\xe4',
+			     '\xe3':      string[i] = 154;
+			case '\xe7':      string[i] = 156;
+			case '\xe8':      string[i] = 157;
+			case '\xe9':      string[i] = 158;
+			case '\xea':      string[i] = 159;
+			case '\xeb':      string[i] = 160;
+			case '\xec':      string[i] = 161;
+			case '\xed':      string[i] = 162;
+			case '\xee':      string[i] = 163;
+			case '\xef':      string[i] = 164;
+			case '\xf2':      string[i] = 165;
+			case '\xf3':      string[i] = 166;
+			case '\xf4':      string[i] = 167;
+			case '\xf6',
+			     '\xf5':      string[i] = 168;
+			case '\xf9':      string[i] = 169;
+			case '\xfa':      string[i] = 170;
+			case '\xfb':      string[i] = 171;
+			case '\xfc':      string[i] = 172;
+			case '\xd1':      string[i] = 173;
+			case '\xf1':      string[i] = 174;
+			case '\xbf':      string[i] = 175;
+			case '`':         string[i] = 177;
+			default:          string[i] = text[i];
 		}
 	}
 	string[len] = EOS;
@@ -390,6 +402,7 @@ static stock Internal_GetProgressColor(progress)
 // Retorna: indice del slot libre (0 a MAX_TASKBAR-1), o -1 si todos estan ocupados
 static stock Internal_GetFreeTaskSlot(playerid)
 {
+	if(!IsPlayerConnected(playerid)) return -1;
 	for(new i = 0; i < MAX_TASKBAR; i++)
 	{
 		if(!TaskInfo::taskActive[playerid][i])
@@ -439,6 +452,8 @@ static stock Internal_GetTaskDescLines(const text[])
 //   index_textdraw - Indice base en el array g_TaskbarTD para este slot
 //   Float:PosY     - Desplazamiento vertical acumulado (0.0 = primera taskbar)
 // Retorna: true siempre (creacion completada)
+static stock Float:NTB_Height(lines) return 13.0 + float(lines) * 10.5 + 26.0;
+
 static stock Internal_CreateTaskBarTextDraws(playerid, taskid, index_textdraw, Float:PosY)
 {
 	// Calcular lineas de la descripcion para posicionamiento dinamico
@@ -450,7 +465,7 @@ static stock Internal_CreateTaskBarTextDraws(playerid, taskid, index_textdraw, F
 	// Descripcion: descLines * 10.5px aprox
 	// Zona inferior (icono + barra + tiempo): ~26px
 	new Float:descHeight  = float(descLines) * 10.5;
-	new Float:totalHeight = 13.0 + descHeight + 26.0; // header + desc + bottom
+	new Float:totalHeight = NTB_Height(descLines); // header + desc + bottom
 
 	// Posiciones verticales dinamicas
 	new Float:headerY     = 330.000 - PosY;
@@ -557,7 +572,7 @@ static stock Internal_CreateTaskBarTextDraws(playerid, taskid, index_textdraw, F
 
 	// [6] Barra de progreso - se desplaza dinamicamente bajo la descripcion
 	new Float:percent = (float(TaskInfo::taskProgress[playerid][taskid]) * 100.0) / float(TaskInfo::taskMaxProgress[playerid][taskid]);
-	TaskBar::[playerid][taskid] = CreatePlayerProgressBar(playerid, 530.000000, barY, 35.000000, 3.000000, TaskInfo::taskBarColor[playerid][taskid], 100.000000, 0);
+	TaskBar::[playerid][taskid] = CreatePlayerProgressBar(playerid, 530.000000, barY, 35.000000, 3.000000, TaskInfo::taskBarColor[playerid][taskid], 100.000000);
 	SetPlayerProgressBarValue(playerid, TaskBar::[playerid][taskid], percent);
 	ShowPlayerProgressBar(playerid, TaskBar::[playerid][taskid]);
 
@@ -570,11 +585,13 @@ static stock Internal_CreateTaskBarTextDraws(playerid, taskid, index_textdraw, F
 // Parametros:
 //   playerid - ID del jugador
 // Retorna: cantidad de taskbars que fueron recreadas, o false si no hay ninguna activa
-static stock Internal_UpdateAllTaskBars(playerid)
+// Only rebuild the changed bar and older bars displaced by its height.
+static stock Internal_UpdateAllTaskBars(playerid, fromOrder = cellmax)
 {
 	// Destruir todos los textdraws y progressbars existentes
 	for(new i = 0; i < MAX_TASKBAR; i++)
 	{
+		if(TaskInfo::taskActive[playerid][i] && TaskInfo::taskOrder[playerid][i] > fromOrder) continue;
 		new base_idx = i * MAX_TEXTDRAW_TASKBAR;
 		for(new j = 0; j < MAX_TEXTDRAW_TASKBAR; j++)
 		{
@@ -623,11 +640,12 @@ static stock Internal_UpdateAllTaskBars(playerid)
 	for(new i = 0; i < sortedCount; i++)
 	{
 		new t = sortedTasks[i];
-		Internal_CreateTaskBarTextDraws(playerid, t, (t * MAX_TEXTDRAW_TASKBAR), PosY);
+		if(TaskInfo::taskOrder[playerid][t] <= fromOrder)
+			Internal_CreateTaskBarTextDraws(playerid, t, (t * MAX_TEXTDRAW_TASKBAR), PosY);
 		// Altura dinamica: header(13) + desc(lineas*10.5) + bottom(20) + margen(5)
 		new descL = Internal_GetTaskDescLines(TaskInfo::taskDesc[playerid][t]);
 		if(descL < 1) descL = 1;
-		PosY += 13.0 + (float(descL) * 10.5) + 26.0 + 5.0;
+		PosY += NTB_Height(descL) + 5.0;
 	}
 	return sortedCount;
 }
@@ -710,6 +728,7 @@ stock HideTaskBar(playerid, &taskid)
 	if(!IsTaskBarActive(playerid, taskid))      return false;
 	if(!TaskInfo::taskActive[playerid][taskid]) return false;
 
+	new oldOrder = TaskInfo::taskOrder[playerid][taskid];
 	TaskInfo::taskActive[playerid][taskid]      = false;
 	TaskInfo::taskTitle[playerid][taskid][0]    = EOS;
 	TaskInfo::taskDesc[playerid][taskid][0]     = EOS;
@@ -726,7 +745,7 @@ stock HideTaskBar(playerid, &taskid)
 	if(g_TaskbarCount[playerid] > 0)
 		g_TaskbarCount[playerid]--;
 
-	Internal_UpdateAllTaskBars(playerid);
+	Internal_UpdateAllTaskBars(playerid, oldOrder);
 	return true;
 }
 
@@ -769,8 +788,11 @@ stock UpdateTaskBarProgress(playerid, taskid, progress)
 	if(TaskInfo::taskAutoColor[playerid][taskid])
 	{
 		new color = Internal_GetProgressColor(percentInt);
-		TaskInfo::taskBarColor[playerid][taskid] = color;
-		SetPlayerProgressBarColour(playerid, TaskBar::[playerid][taskid], color);
+		if(color != TaskInfo::taskBarColor[playerid][taskid])
+		{
+			TaskInfo::taskBarColor[playerid][taskid] = color;
+			SetPlayerProgressBarColour(playerid, TaskBar::[playerid][taskid], color);
+		}
 	}
 
 	SetPlayerProgressBarValue(playerid, TaskBar::[playerid][taskid], percent);
@@ -833,7 +855,8 @@ stock UpdateTaskBarTime(playerid, taskid, const time[])
 	if(!IsTaskBarActive(playerid, taskid))      return false;
 	if(!TaskInfo::taskActive[playerid][taskid]) return false;
 
-	strmid(TaskInfo::taskTime[playerid][taskid], time, 0, 32);
+	if(strlen(TaskInfo::taskTime[playerid][taskid]) == strlen(time) && !strcmp(TaskInfo::taskTime[playerid][taskid], time)) return true;
+	strmid(TaskInfo::taskTime[playerid][taskid], time, 0, 31, 32);
 
 	new index_td = (taskid * MAX_TEXTDRAW_TASKBAR) + 5;
 	PlayerTextDrawSetString(playerid, TaskTD::[playerid][index_td], TaskInfo::taskTime[playerid][taskid]);
@@ -861,9 +884,16 @@ stock UpdateTaskBarDescription(playerid, taskid, const description[])
 	if(!IsTaskBarActive(playerid, taskid))      return false;
 	if(!TaskInfo::taskActive[playerid][taskid]) return false;
 
-	strmid(TaskInfo::taskDesc[playerid][taskid], TextDrawFixedLatinoText(description), 0, MAX_LENGTH_MESSAGE);
+	new updated[MAX_LENGTH_MESSAGE];
+	strmid(updated, TextDrawFixedLatinoText(description), 0, sizeof updated - 1);
+	if(strlen(TaskInfo::taskDesc[playerid][taskid]) == strlen(updated) && !strcmp(TaskInfo::taskDesc[playerid][taskid], updated)) return true;
 
-	Internal_UpdateAllTaskBars(playerid);
+	new oldLines = Internal_GetTaskDescLines(TaskInfo::taskDesc[playerid][taskid]);
+	strmid(TaskInfo::taskDesc[playerid][taskid], updated, 0, sizeof updated - 1, MAX_LENGTH_MESSAGE);
+	if(oldLines != Internal_GetTaskDescLines(updated))
+		Internal_UpdateAllTaskBars(playerid, TaskInfo::taskOrder[playerid][taskid]);
+	else
+		PlayerTextDrawSetString(playerid, TaskTD::[playerid][taskid * MAX_TEXTDRAW_TASKBAR + 3], updated);
 	return true;
 }
 
@@ -927,6 +957,7 @@ stock SetTaskBarColor(playerid, taskid, color, bool:autocolor = false)
 		color = Internal_GetProgressColor(floatround(percent));
 	}
 
+	if(color == TaskInfo::taskBarColor[playerid][taskid]) return true;
 	TaskInfo::taskBarColor[playerid][taskid] = color;
 	SetPlayerProgressBarColour(playerid, TaskBar::[playerid][taskid], color);
 

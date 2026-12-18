@@ -1,5 +1,7 @@
 # not_taskbar
 
+[Guide (ES)](docs/Guia.md) · [Changes (ES)](docs/Cambios.md)
+
 > **Language:** English | [Español](README.es.md)
 
 Dynamic visual **TaskBar HUD** system for **SA-MP** and **open.mp**, displayed in the bottom-right corner with title, dynamic-height description, sprite icon, time label, and auto-colored progress bar (`progress2`).
@@ -49,3 +51,7 @@ HideTaskBar(playerid, taskid);
 ## License
 
 Released under the [MIT License](LICENSE).
+
+## Configuration and compatibility
+
+Requires progress2. Changes of equal height update only the description. Resizing rebuilds the changed bar and displaced older bars. HideTaskBar still takes the ID by reference.

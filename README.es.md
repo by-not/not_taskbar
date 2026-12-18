@@ -1,5 +1,7 @@
 # not_taskbar
 
+[Guía de uso](docs/Guia.md) · [Cambios frente a la versión anterior](docs/Cambios.md)
+
 > **Idioma:** [English](README.md) | Español
 
 Sistema visual dinámico de **barras de tareas (TaskBar HUD)** para **SA-MP** y **open.mp** en la esquina inferior derecha, con título, descripción con altura dinámica, icono sprite, etiqueta de tiempo y barra de progreso con color automático (`progress2`).
@@ -49,3 +51,7 @@ HideTaskBar(playerid, taskid);
 ## Licencia
 
 Distribuido bajo la [Licencia MIT](LICENSE).
+
+## Configuración y compatibilidad
+
+Requiere progress2. Si tu proyecto ya lo incluye, se reutiliza esa dependencia. UpdateTaskBarDescription omite el texto idéntico, cambia solo la cadena si la altura se conserva y reconstruye la barra y las anteriores desplazadas si cambia de altura. HideTaskBar sigue recibiendo el ID por referencia.
